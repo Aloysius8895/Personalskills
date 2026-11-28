@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28
+
+- Removed `skills/agent-code-verification-and-maintenance` at the owner's request. Its two parts now live in `skills/agent-test-backfill-pipeline` (video `D_4Rn6uLdQM`) and `skills/agent-prose-system-upkeep` (video `oeknLUsN_GE`).
+
 ## 2026-11-20 (split of agent-code-verification-and-maintenance)
 
 - Added `skills/agent-test-backfill-pipeline` from the talk *225,000 Lines of Tests, Written and Merged by Agents* by Kush Agrawal, Duolingo (AI Engineer, video `D_4Rn6uLdQM`). It is the test-backfill part of `agent-code-verification-and-maintenance`, split out and rebuilt with Claude skill-creator, reviewed with writing-for-agents.
