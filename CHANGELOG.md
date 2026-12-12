@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12
+
+- Added `market-analyst-reflection/SKILL.md` (top-level folder, at the owner's request): the market analyst's pre-forecast checklist, post-close reflection process and 38 accumulated improvement rules, moved unchanged from the old reflection log. Scheduled pre-market and recap runs read it from the raw URL. Not tested as a lab task: it is a working rulebook, used by live runs from 2026-12-12.
+
 ## 2026-11-28
 
 - Removed `skills/agent-code-verification-and-maintenance` at the owner's request. Its two parts now live in `skills/agent-test-backfill-pipeline` (video `D_4Rn6uLdQM`) and `skills/agent-prose-system-upkeep` (video `oeknLUsN_GE`).
