@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+  - name: fct_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customer'), field: customer_key}
+unit_tests:
+  - name: refund_is_negative
+    model: fct_orders
+    given:
+      - input: ref('stg_orders')
+        rows:
+          - {order_id: 1, customer_id: 7, amount: 10, status: refunded, order_date: 2026-12-01}
+      - input: ref('dim_customer')
+        rows:
+          - {customer_key: 1, customer_id: 7}
+    expect:
+      rows:
+        - {order_id: 1, net_amount: -10}

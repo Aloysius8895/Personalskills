@@ -1,0 +1,10 @@
+*.duckdb
+*.duckdb.wal
+shop_dbt/target/
+shop_dbt/logs/
+shop_dbt/dbt_packages/
+.dlt/
+dagster_home/
+.venv*/
+__pycache__/
+exports/

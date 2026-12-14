@@ -63,7 +63,7 @@
     "test": {
       "status": "passed",
       "task": "用 skill 自带的两个工具搭一个玩具零售星型模型（SQLite）：dimcheck.py 检查正确模型与故意出错的模型并输出总线矩阵；scd2.py 生成 type 1/2 混合更新 SQL，跑三天源数据变更（改类别、改名、新商品、全量快照里商品消失），事实表按事件日期做时点关联，最后跑质量检查。",
-      "result": "tests/run_lab.py 28 条断言全过，退出码 0。好模型 0 错误；坏模型退出码 1，抓出智能键、混合粒度 ytd、事实表放文本、未知维度、缺 grain、可加性写错、SCD 列不在属性里、grain 没写成 one row per、比率类度量共 9 类问题。type 2 变更生成第二行、旧行在加载日关闭；type 1 改名覆盖不新增行；新键只插一次；同一批重跑表不变；12 月 1 日 P1 销售额仍归旧类别 Beverage（55.5），按当前类别看全部归 Grocery（111.0）；消失的键被关闭而不是删除；粒度唯一、无孤儿外键、事实与源对账一致、每键至多一条当前行、有效期不重叠。未实测：真实云数仓、dbt、Airflow/Dagster、Kafka/Flink（需要账号或付费服务），这些部分只按官方文档写。"
+      "result": "tests/run_lab.py 28 条断言全过，退出码 0。好模型 0 错误；坏模型退出码 1，抓出智能键、混合粒度 ytd、事实表放文本、未知维度、缺 grain、可加性写错、SCD 列不在属性里、grain 没写成 one row per、比率类度量共 9 类问题。type 2 变更生成第二行、旧行在加载日关闭；type 1 改名覆盖不新增行；新键只插一次；同一批重跑表不变；12 月 1 日 P1 销售额仍归旧类别 Beverage（55.5），按当前类别看全部归 Grocery（111.0）；消失的键被关闭而不是删除；粒度唯一、无孤儿外键、事实与源对账一致、每键至多一条当前行、有效期不重叠。2026-12-14 另测 labs/local-stack：Postgres 16 → dlt → DuckDB → dbt（dbt-core 1.12 + dbt-duckdb）→ Dagster 跑两次，第二次只拉改动的两行并按主键合并，raw.orders 4 行不重复，dbt PASS=10（含 unit test），CSV 导出成功。未实测：真实云数仓、Airflow、Airbyte、Kafka/Flink、Metabase、DataHub 和 Postgres 的 Docker 命令，这些部分只按官方文档写。"
     },
     "updated": "2026-12-14"
   }

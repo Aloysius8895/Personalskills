@@ -18,6 +18,10 @@
 - BigQuery pricing: https://cloud.google.com/bigquery/pricing
 - Snowflake key concepts: https://docs.snowflake.com/en/user-guide/intro-key-concepts
 
+## Tooling sources (read 2026-12-14)
+
+Listed in `references/tooling-by-stage.md` §7 (official docs and PyPI for versions and licences).
+
 ## Case sources
 
 Listed per case in `references/cases.md`.

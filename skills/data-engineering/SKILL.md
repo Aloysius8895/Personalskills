@@ -30,7 +30,7 @@ description: Design, review and teach data engineering work using the data engin
 1. **从使用者倒推**：谁用、做什么决定、能接受多旧的数据（freshness SLA）、要多快（latency）、错了代价多大（FDE Ch9 trust）。
 2. **摸清源系统**：类型（OLTP/API/日志/事件/文件/SaaS）、数据量和速度、谁负责、schema 会不会变、变了谁通知（FDE Ch5）。能签 data contract 就签 [Modern]。
 3. **定架构**：warehouse / lake / lakehouse，batch / streaming，按九条原则检查（FDE Ch3）。用 `references/checklists.md` §1–2。
-4. **选技术**：团队能力、上线速度、互通性、TCO/TOCO、immutable vs transitory、build vs buy、serverless vs servers（FDE Ch4）。优先可逆的决定。
+4. **选技术**：团队能力、上线速度、互通性、TCO/TOCO、immutable vs transitory、build vs buy、serverless vs servers（FDE Ch4）。优先可逆的决定。每个阶段和 undercurrent 该用哪类工具、什么时候选哪个，见 `references/tooling-by-stage.md` [Modern]。
 5. **设计摄入**：全量 / 增量 / CDC，幂等，去重键，迟到数据规则，dead-letter，schema 演进（FDE Ch7）。
 6. **设计存储**：格式（Parquet + 表格式）、分区与聚簇、保留期、成本估算（FDE Ch6）。
 7. **建模与转换**：分层（staging → intermediate → marts），分析层用维度模型（DWT 四步，见第 3 节），dbt 落地 [Modern]（FDE Ch8）。
@@ -83,6 +83,8 @@ description: Design, review and teach data engineering work using the data engin
 - `scripts/dimcheck.py MODEL.json`：检查维度模型规格（grain、事实表类型、可加性、代理键、SCD 决定、文本放事实表、混合粒度、未知维度），并输出总线矩阵。示例：`scripts/examples/retail_model.json`（正确）、`bad_model.json`（故意出错）。有 ERROR 时退出码 1，可放进 CI。
 - `scripts/scd2.py --dim … --staging … --nk … --type2 … --type1 … --load-date YYYY-MM-DD`：生成 SCD type 1/2 混合更新 SQL（先 type 1 覆盖，再关闭变更行，再插新行；重跑不变；`--deletes invalidate` 处理全量快照里消失的键）。`--dialect sqlite` 可本地测试；云数仓里一般用 dbt snapshots 或 MERGE。
 - `tests/run_lab.py`：在 SQLite 里搭一个玩具零售星型模型，跑三天变更和质量检查。改脚本后先跑它，全过才提交。
+- **按阶段选工具**：`references/tooling-by-stage.md` 按生命周期每个阶段（Generation、Ingestion 含 CDC、Storage 含表格式、Transformation 的 batch 和 streaming、Serving）和每条 undercurrent（编排、数据质量、目录与血缘、安全、IaC/CI-CD、成本）列出工具类别、开源和托管选项、什么时候选哪个、许可证变化，并按 FDE Ch4 的选型问题来判断。
+- **免费本地练手**：`labs/local-stack/` 是一条能跑的完整管道：Postgres → dlt → DuckDB → dbt（含数据测试和 unit test）→ Dagster → CSV 给 Tableau。步骤在它的 README，2026-12-14 实测通过。
 
 ## 7. 案例与教学模式
 
