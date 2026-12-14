@@ -1,0 +1,42 @@
+{
+  "name": "toy retail",
+  "dimensions": {
+    "dim_date": {
+      "kind": "date",
+      "surrogate_key": "date_key",
+      "natural_key": ["full_date"],
+      "attributes": ["full_date", "day_of_week", "month", "is_weekend"],
+      "scd": {"default": "type0"}
+    },
+    "dim_product": {
+      "surrogate_key": "product_key",
+      "natural_key": ["sku"],
+      "attributes": ["product_name", "brand", "category"],
+      "scd": {"type1": ["product_name"], "type2": ["brand", "category"]},
+      "validity_columns": ["valid_from", "valid_to", "is_current"]
+    },
+    "dim_store": {
+      "surrogate_key": "store_key",
+      "natural_key": ["store_code"],
+      "attributes": ["store_name", "city", "state"],
+      "scd": {"type1": ["store_name", "city", "state"]}
+    }
+  },
+  "facts": {
+    "fct_sales_line": {
+      "process": "Point-of-sale retail sales",
+      "type": "transaction",
+      "grain": "One row per product per sales order line",
+      "dimensions": {"date_key": "dim_date", "product_key": "dim_product", "store_key": "dim_store"},
+      "degenerate": ["order_id", "line_no"],
+      "measures": {"quantity": "additive", "sales_amount": "additive", "unit_price": "non-additive"}
+    },
+    "fct_inventory_daily": {
+      "process": "Store inventory",
+      "type": "periodic_snapshot",
+      "grain": "One row per product per store per day",
+      "dimensions": {"date_key": "dim_date", "product_key": "dim_product", "store_key": "dim_store"},
+      "measures": {"on_hand_qty": "semi-additive", "received_qty": "additive"}
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "deliberately broken",
+  "dimensions": {
+    "dim_customer": {
+      "surrogate_key": "customer_id",
+      "natural_key": ["customer_id"],
+      "attributes": ["name", "segment"],
+      "scd": {"type2": ["segment", "region"]}
+    }
+  },
+  "facts": {
+    "fct_orders": {
+      "process": "Orders",
+      "type": "transaction",
+      "grain": "orders",
+      "dimensions": {"customer_key": "dim_customer", "promo_key": "dim_promo"},
+      "measures": {"amount": "additive", "ytd_amount": "additive", "order_comment": "non-additive", "margin_pct": "non-additive"}
+    },
+    "fct_returns": {
+      "process": "Returns",
+      "dimensions": {"customer_key": "dim_customer"},
+      "measures": {"qty": "summable"}
+    }
+  }
+}

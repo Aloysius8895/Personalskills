@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14
+
+- Added `skills/data-engineering` at the owner's request: a data engineering skill built from *Fundamentals of Data Engineering* (Reis & Housley, 2022) and *The Data Warehouse Toolkit*, 2nd ed. (Kimball & Ross, 2002), with current practice added and marked [Modern] (cloud warehouses, Iceberg/Delta/Hudi, dbt snapshots/tests/contracts, ODCS data contracts, Airflow assets, Kafka delivery semantics, Flink watermarks, FinOps), each with an official-doc link. Chinese `SKILL.md`; English `references/` (lifecycle, architecture, ingestion-storage, modeling-transformation-serving, dimensional-modeling, quality-ops-security, checklists, cases, glossary). All book content paraphrased with chapter citations.
+- Added two stdlib-only tools: `scripts/dimcheck.py` (lints a dimensional model spec and prints the bus matrix) and `scripts/scd2.py` (generates SCD type 1/2 SQL).
+- Added 6 verified cases to `references/cases.md`: Uber big data platform Gen1–4, Public Health England XLS row limit (15,841 cases), Unity bad ingested data (~$110M), GitLab 2017 backup failure, Airbnb Minerva, Netflix/Apache Iceberg. New cases and lesson findings are appended there.
+- Tested with `tests/run_lab.py` on a toy SQLite retail star schema (28/28 checks). Not tested: real cloud warehouses, dbt, orchestrators and streaming engines (need accounts or paid services).
+
 ## 2026-12-12
 
 - Added `market-analyst-reflection/SKILL.md` (top-level folder, at the owner's request): the market analyst's pre-forecast checklist, post-close reflection process and 38 accumulated improvement rules, moved unchanged from the old reflection log. Scheduled pre-market and recap runs read it from the raw URL. Not tested as a lab task: it is a working rulebook, used by live runs from 2026-12-12.
